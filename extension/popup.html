@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ClipFlow Context Bridge</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header><span class="mark">✦</span><div><strong>ClipFlow</strong><small>Context Bridge</small></div><span id="status" class="status offline">offline</span></header>
+    <main>
+      <section id="pairing" class="panel">
+        <label for="token">Token local</label>
+        <div class="inline"><input id="token" type="password" autocomplete="off" placeholder="Cole o token exibido no Workspace"><button id="pair" type="button">Parear</button></div>
+        <small>O token fica somente no armazenamento local da extensão.</small>
+      </section>
+      <section class="panel">
+        <label for="project">Projeto ativo</label>
+        <select id="project"><option value="">Conecte o app para listar projetos</option></select>
+        <label for="instruction">Instrução curta</label>
+        <textarea id="instruction" rows="2" placeholder="Ex.: use somente o layout e ignore a identidade visual"></textarea>
+        <label class="check"><input id="rights" type="checkbox"><span>Confirmo que posso analisar esta mídia</span></label>
+      </section>
+      <section class="actions" aria-label="Ações de captura">
+        <button data-capture="page" data-action="analyze" type="button">Enviar e analisar página</button>
+        <button data-capture="element" data-action="save_reference" type="button">Selecionar elemento</button>
+        <button data-capture="region" data-action="save_reference" type="button">Selecionar região</button>
+        <button data-capture="video" data-action="analyze" type="button">Analisar vídeo</button>
+        <button data-capture="page" data-action="save_reference" type="button">Salvar referência</button>
+        <button class="accent" data-capture="video" data-action="create_blueprint" type="button">Criar blueprint</button>
+      </section>
+      <p id="message" role="status"></p>
+      <section class="recent"><div><strong>Últimas capturas</strong><small id="queue"></small></div><ul id="recent"></ul></section>
+    </main>
+    <footer><button id="open-workspace" type="button">Abrir AI Workspace</button></footer>
+    <script src="popup.js"></script>
+  </body>
+</html>
